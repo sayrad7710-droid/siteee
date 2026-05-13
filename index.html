@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأناقة - للملابس العصرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .cart-modal {
+            transition: transform 0.3s ease-in-out;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="fixed top-0 w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-indigo-600">متجر الأناقة</div>
+            
+            <div class="hidden md:flex space-x-8 space-x-reverse text-gray-600 font-medium">
+                <a href="#home" class="hover:text-indigo-600">الرئيسية</a>
+                <a href="#products" class="hover:text-indigo-600">المنتجات</a>
+                <a href="#about" class="hover:text-indigo-600">من نحن</a>
+                <a href="#contact" class="hover:text-indigo-600">اتصل بنا</a>
+            </div>
+
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-indigo-600 focus:outline-none">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </button>
+                <button class="md:hidden text-gray-600" onclick="toggleMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="pt-24 pb-12 bg-indigo-50">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mt-8 md:mt-0 text-center md:text-right">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                    اكتشف أحدث صيحات <br> <span class="text-indigo-600">الموضة العالمية</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8">
+                    تألقي بأفضل الملابس العصرية بجودة عالية وأسعار تنافسية. توصيل سريع لجميع المحافظات.
+                </p>
+                <a href="#products" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-bold hover:bg-indigo-700 transition duration-300 inline-block shadow-lg">
+                    تسوق الآن
+                </a>
+            </div>
+            <div class="md:w-1/2 flex justify-center mt-12 md:mt-0">
+                <img src="https://placehold.co/600x400/6366f1/ffffff?text=New+Collection" alt="Fashion" class="rounded-2xl shadow-2xl">
+            </div>
+        </div>
+    </header>
+
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">أحدث المجموعات</h2>
+            
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- المنتجات سيتم توليدها بواسطة جافاسكريبت -->
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-sidebar" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50" onclick="toggleCart()"></div>
+        <div class="absolute left-0 top-0 h-full w-full max-w-sm bg-white shadow-xl flex flex-col">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h3 class="text-xl font-bold">سلة التسوق</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+                <!-- عناصر السلة هنا -->
+                <p id="empty-cart-msg" class="text-center text-gray-500 py-10">سلة التسوق فارغة</p>
+            </div>
+
+            <div class="p-6 border-t bg-gray-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-bold">الإجمالي:</span>
+                    <span id="cart-total" class="text-xl font-bold text-indigo-600">0 ج.م</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 transition">
+                    إتمام الشراء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-right">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">متجر الأناقة</h4>
+                    <p class="text-gray-400">وجهتك الأولى للأناقة والموضة العصرية في العالم العربي.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">سياسة الاستبدال</a></li>
+                        <li><a href="#" class="hover:text-white">تتبع الطلب</a></li>
+                        <li><a href="#" class="hover:text-white">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">تواصل معنا</h4>
+                    <div class="flex justify-center md:justify-start space-x-4 space-x-reverse">
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 متجر الأناقة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة نجاح مخصصة (بدلاً من Alert) -->
+    <div id="toast" class="fixed bottom-10 right-10 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-[100]">
+        تمت إضافة المنتج إلى السلة بنجاح!
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "قميص صيفي قطني", price: 450, image: "https://placehold.co/400x500/eee/333?text=Shirt+1", category: "ملابس رجالي" },
+            { id: 2, name: "فستان سهرة أنيق", price: 1200, image: "https://placehold.co/400x500/eee/333?text=Dress+1", category: "ملابس نسائي" },
+            { id: 3, name: "بنطلون جينز عصري", price: 650, image: "https://placehold.co/400x500/eee/333?text=Jeans+1", category: "ملابس رجالي" },
+            { id: 4, name: "بلوزة نسائية حرير", price: 380, image: "https://placehold.co/400x500/eee/333?text=Blouse+1", category: "ملابس نسائي" },
+            { id: 5, name: "جاكيت شتوي ثقيل", price: 1800, image: "https://placehold.co/400x500/eee/333?text=Jacket+1", category: "ملابس رجالي" },
+            { id: 6, name: "تنورة ميدي منقوشة", price: 550, image: "https://placehold.co/400x500/eee/333?text=Skirt+1", category: "ملابس نسائي" },
+            { id: 7, name: "تيشيرت كاجوال", price: 250, image: "https://placehold.co/400x500/eee/333?text=Tshirt+1", category: "ملابس أطفال" },
+            { id: 8, name: "حذاء رياضي أنيق", price: 900, image: "https://placehold.co/400x500/eee/333?text=Shoes+1", category: "أحذية" },
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm">
+                    <div class="relative group">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-72 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                            <button onclick="addToCart(${product.id})" class="bg-white text-indigo-600 px-6 py-2 rounded-full font-bold shadow-md transform scale-90 group-hover:scale-100 transition">
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4 text-right">
+                        <p class="text-sm text-gray-500 mb-1">${product.category}</p>
+                        <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-indigo-600 font-bold text-xl">${product.price} ج.م</span>
+                            <button onclick="addToCart(${product.id})" class="text-indigo-600 hover:text-indigo-800">
+                                <i class="fas fa-plus-circle text-2xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+
+            cartCount.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p id="empty-cart-msg" class="text-center text-gray-500 py-10">سلة التسوق فارغة</p>';
+                cartTotal.innerText = '0 ج.م';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-4 space-x-reverse border-b pb-4">
+                    <img src="${item.image}" class="w-16 h-16 rounded object-cover">
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-sm">${item.name}</h4>
+                        <p class="text-indigo-600 text-xs">${item.price} ج.م × ${item.quantity}</p>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.innerText = total + ' ج.م';
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            const container = document.getElementById('cart-items');
+            container.innerHTML = `
+                <div class="text-center py-10">
+                    <i class="fas fa-check-circle text-5xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">تم استلام طلبك!</h3>
+                    <p class="text-gray-600 text-sm">شكراً لتسوقك معنا، سيتواصل معك فريق الشحن قريباً.</p>
+                </div>
+            `;
+            cart = [];
+            updateCartUI();
+        }
+
+        window.onload = () => {
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
